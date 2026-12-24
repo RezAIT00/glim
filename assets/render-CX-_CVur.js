@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./module-BC97Zymq.js","./sky-DrckLwq1.js","./index-C9Mrlze3.js"])))=>i.map(i=>d[i]);
+import{i as e}from"./index-C9Mrlze3.js";async function t(t){return(await e(()=>import(`./module-BC97Zymq.js`),__vite__mapDeps([0,1,2]),import.meta.url)).default(t)}export{t as default};

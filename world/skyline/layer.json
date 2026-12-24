@@ -1,0 +1,1 @@
+{ "name": "skyline", "models": [], "code": true, "shadow": false, "hides": ["greybox/gb_far_*"] }

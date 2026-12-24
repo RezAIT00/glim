@@ -1,0 +1,11 @@
+{
+ "name": "greybox",
+ "models": [
+  "greybox.glb",
+  "far.glb"
+ ],
+ "colliders": "colliders.json",
+ "place": [
+  "gb_*"
+ ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Glim, a small lamplighter robot, carries a flame across the rooftops of Brooklyn Heights.">
+<title>GLIM</title>
+<link rel="preload" as="image" type="image/webp" href="./ui/title.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2314110c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB454'/%3E%3C/svg%3E">
+<style>html,body{background:#0b121a;height:100%;margin:0;overflow:hidden}canvas{display:block}#view{position:fixed;inset:0}#boot{z-index:5;color:#f5eedf;background:#0b121a;font-size:clamp(15px,min(1.95vh,1.55vw),46px);position:fixed;inset:0}@media (max-height:638px) and (min-width:640px){#boot{font-size:max(10px,min(2.2vh,1.9vw))}}#boot .still{object-fit:cover;opacity:0;width:100%;height:100%;transition:opacity .6s;position:absolute;inset:0}#boot .still.in{opacity:1}#boot .g{background:linear-gradient(0deg,#090f16d1,#090f168c 15vh,#090f1633 32vh,#090f1600 50vh);position:absolute;inset:0}#boot svg{width:18.944em;height:6.4em;position:absolute;bottom:9.228em;left:calc(4em + max(0px,50vw - 100vh));overflow:visible}#boot .f{animation:1.5s ease-in-out infinite alternate bootf}@keyframes bootf{0%{opacity:.45}to{opacity:1}}@media (prefers-reduced-motion:reduce){#boot .f{animation:none}}</style>
+  <script type="module" crossorigin src="./assets/index-C9Mrlze3.js"></script>
+</head>
+<body><div id="view"></div><div id="ui"></div><div id="boot" role="status" aria-label="Loading"><img class="still" alt="" src="./ui/title.webp" fetchpriority="high" onload="this.className='still in'"><i class="g"></i><svg viewBox="0 0 296 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M75.5 21.6A38 41.5 0 1 0 83.6 55H57"/><path d="M112.5 8.5V91.5H171"/><path d="M204.5 91.5V8.5L246 62L287.5 8.5V91.5"/></g><rect x="140" y="19.200" width="19" height="56" rx="3" fill="#f5eedf" opacity=".26"/><path class="f" fill="#ffb454" d="M140.600 74C139 66 141.300 61 145.800 56C148.500 52.700 150.100 48.500 149.800 43.400C154.800 47.900 159.300 57 159.300 65.500C159.300 69 158.600 71.800 157.800 74Z"/></svg></div>
+<noscript><p style="color:#efe9df;font:17px system-ui;text-align:center;margin-top:40vh">Glim needs JavaScript.</p></noscript>
+<script>
+/* When something without which one cannot play does not arrive: one calm sentence and a button, also before the program is here (look: src/ui/notice.ts). final: all tries are used up, else it goes away when the line is back. */
+(function(){var box=null,lost=window.glimLost=function(final){if(final)lost.final=true;if(box||lost.over)return;box=document.createElement('div');box.id='notice';box.setAttribute('role','alertdialog');box.setAttribute('aria-label','Part of the city did not arrive');
+box.innerHTML="<style>#notice{position:fixed;inset:0;z-index:1000;background:#0b121a;color:#f5eedf;font:600 clamp(15px,min(1.95vh,1.55vw),46px)/1.45 'Glim Sign','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:4em max(4em,calc((100vw - 200vh)/2 + 4em))}#notice h1{font-size:3.4em;line-height:1.05;font-weight:640;margin:0 0 .42em -.03em}#notice p{margin:0 0 1.7em;max-width:32em;color:rgba(245,238,223,.84)}#notice button{font:inherit;color:inherit;background:none;border:0;border-bottom:.15em solid #ffb454;padding:.3em 0;cursor:pointer;outline:none}</style><h1>Part of the city did not arrive.</h1><p>Please check your connection, then reload.</p><button type=button>Reload</button>";
+var b=box.lastChild;b.onclick=function(){try{sessionStorage.removeItem('glimAgain')}catch(e){}location.reload()};document.body.appendChild(box);b.focus()};
+lost.hide=function(over){if(over)lost.over=true;if(box&&!lost.final){box.remove();box=null}};
+/* A part of the program that got lost on the way cannot be asked for alone: the page opens again as soon as the line is back, at most six times, and never once play has begun. main.ts calls it too. optional: one can play without it. */
+var again=window.glimAgain=function(done,optional){var n=9;try{var s=sessionStorage;n=+s.glimAgain||0;if(done){again.on=1;s.removeItem('glimAgain');return}if(!again.on&&n<6)s.glimAgain=n+1}catch(e){}
+if(done||again.on)return;if(n>5){if(!optional)lost(true);return}again.on=1;setTimeout(function(){lost()},45e3);(function go(){fetch(location.href,{cache:'no-store'}).then(function(r){if(r.ok)location.reload();else setTimeout(go,4000)},function(){setTimeout(go,4000)})})()};
+if('production'==='production'){addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')again()},true);setTimeout(function(){if(!window.__GLIM__)lost()},60e3)}
+})();
+</script>
+</body>
+</html>
