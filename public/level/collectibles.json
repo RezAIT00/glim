@@ -1,0 +1,22 @@
+{ "version": 1, "fireflies": [
+  {"id":"f01","name":"The end of Love Lane","pos":[-64.4,1.2,240.6]},
+  {"id":"f02","name":"Between two walls","pos":[-84.25,10.2,218.5]},
+  {"id":"f03","name":"Pierrepont steps","pos":[-99,14.6,178]},
+  {"id":"f04","name":"Hicks water tower","pos":[-55.7,28,175.4]},
+  {"id":"f05","name":"On the boards","pos":[46.6,20.4,189.9]},
+  {"id":"f06","name":"Behind the washing","pos":[-19,1.37,173]},
+  {"id":"f07","name":"Willow corner","pos":[108.6,17.75,141.4]},
+  {"id":"f08","name":"High over the gardens","pos":[16,29.2,146]},
+  {"id":"f09","name":"The quiet court","pos":[36.4,8.7,148.4]},
+  {"id":"f10","name":"Three small roofs","pos":[-74.6,15,143]},
+  {"id":"f11","name":"Over the kerb","pos":[-34.4,19,138.4]},
+  {"id":"f12","name":"Pierrepont row","pos":[-92,20.7,99]},
+  {"id":"f13","name":"Willow water tower","pos":[-17.5,28.1,98.6]},
+  {"id":"f14","name":"The lost garden","pos":[-50,1.37,91.6]},
+  {"id":"f15","name":"The hotel balcony","pos":[11.8,27.8,86.7]},
+  {"id":"f16","name":"The highest point","pos":[6,58.1,80.6]},
+  {"id":"f17","name":"The tall neighbour","pos":[-98,42.3,64]},
+  {"id":"f18","name":"Bridge side","pos":[107.4,35.1,14]},
+  {"id":"f19","name":"The hidden court","pos":[24.6,7,31]},
+  {"id":"f20","name":"The last garden","pos":[53,1.37,17.4]}
+] }

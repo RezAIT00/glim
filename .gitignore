@@ -1,0 +1,13 @@
+node_modules/
+work/
+downloads/
+dist/
+release-prev/
+*.blend1
+*.log
+.vite/
+tools/bin/
+__pycache__/
+reference/*.mp4
+release/
+public/world/_*

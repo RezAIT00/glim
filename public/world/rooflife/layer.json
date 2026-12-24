@@ -1,0 +1,2 @@
+{ "name": "rooflife", "models": ["kit.glb"], "instances": "instances.json",
+  "hides": ["roofs/hose_c", "roofs/broom", "roofs/mop", "roofs/cans", "roofs/chair_f", "roofs/bottles", "roofs/crate", "roofs/bucket", "roofs/brickpile"] }

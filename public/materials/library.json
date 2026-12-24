@@ -1,0 +1,3156 @@
+{
+ "version": 1,
+ "path": "/materials/",
+ "conventions": {
+  "names": "GLB material M_<id> or M_<id>@<preset>. Ignore a trailing .001 that Blender adds.",
+  "uv": "UV in metres, V up on walls. texture uv = uv / size.",
+  "texel": "Row 0 of every KTX2 image is the TOP of the picture. With V in metres UP, sample at t = (U / size.x, -V / size.y). A GLB exported from Blender holds v = 1 - V, so there t.y = (v - 1) / size.y. Joints that this file places at V = 0 only land there with this rule.",
+  "colour": "all colours here are linear. Colour maps are sRGB, normal and orm maps are linear.",
+  "normal": "OpenGL: green points to +V (up). When the tangent frame comes from derivatives of t above, use normalScale (s, -s), as GLTFLoader does. Rebuild z from xy if you like.",
+  "orm": "R occlusion, G roughness (absolute, not a multiplier), B see field b: metal = metalness; height = 0 low .. 1 high, use it to settle dirt and water in the low parts; paint = 1 where the tint applies, 0 where bare material shows; light = how much light passes through (leaves).",
+  "maps": "file names relative to `path`. The leaf atlas lies beside the trees, so its names start with ../world/trees/.",
+  "cells": "leaves only: name -> uv square (u0, v0, u1, v1; V up), metres = true width of the square, stem = height of the stem above the bottom edge as a share of the square, box = the part that is really covered (x0, y0, x1, y1 as shares of the square, y up).",
+  "gain": "if present: albedo = map.rgb * gain (linear). The colour maps are stored as neutral grey with average 0.40, which keeps the compression free of colour blotches; gain brings the real colour back. Put it in material.color.",
+  "color": "average linear albedo of the finished surface, also the fallback when a map is missing or still loading.",
+  "tint": "none; vary = instance tint multiplies (keep 0.8 to 1.2); paint = the map is painted in neutral grey with linear average tint.ref, so albedo = mix(map, map / ref * paintColour, orm.b) and paintColour = preset or tint.default, times the instance tint.",
+  "repeat": "how to hide the repeat: turn = blend in a turned copy; shift = blend in a copy moved by `metres` (U, V), never turned, because the surface has strips, boards or grain; none = joints or bricks, leave alone.",
+  "vary": "suggested strength of the shared shader effects: macro tone drift, difference per piece, dirt from COLOR_0.g, rain streaks."
+ },
+ "shared": {
+  "detail": "detail_grime_x.ktx2",
+  "detailChannels": "R fine grain, G soft clouds, B vertical rain streaks, A speckled stains. Linear, tileable.",
+  "detailSize": [
+   3.0,
+   3.0
+  ]
+ },
+ "materials": {
+  "brownstone": {
+   "color": [
+    0.143,
+    0.087,
+    0.066
+   ],
+   "roughness": 0.882,
+   "metalness": 0.0,
+   "size": [
+    3.0,
+    3.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brownstone_c.ktx2",
+    "normal": "brownstone_n.ktx2",
+    "orm": "brownstone_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brownstone",
+   "ready": true,
+   "notes": "Smooth ashlar facade with thin worn joints. Courses are 0.375 m high (8 per repeat); a joint lies at V = 0, so start walls at a multiple of 0.375 m. Main street fronts.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.3575,
+    0.2175,
+    0.165
+   ]
+  },
+  "brownstone_rough": {
+   "color": [
+    0.136,
+    0.081,
+    0.06
+   ],
+   "roughness": 0.912,
+   "metalness": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brownstone_rough_c.ktx2",
+    "normal": "brownstone_rough_n.ktx2",
+    "orm": "brownstone_rough_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brownstone",
+   "ready": true,
+   "notes": "Rusticated, worn base storey: 0.40 m courses with deep V joints (6 per repeat), joint at V = 0. Basement and parlour base only.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.34,
+    0.2025,
+    0.15
+   ]
+  },
+  "brownstone_carved": {
+   "color": [
+    0.145,
+    0.089,
+    0.068
+   ],
+   "roughness": 0.871,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brownstone_carved_c.ktx2",
+    "normal": "brownstone_carved_n.ktx2",
+    "orm": "brownstone_carved_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brownstone",
+   "ready": true,
+   "notes": "Plain stone, no joints: lintels, sills, brackets, door hoods, stoops, cheek walls, newels. Same stone as brownstone.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.3625,
+    0.2225,
+    0.17
+   ]
+  },
+  "limestone": {
+   "color": [
+    0.44,
+    0.385,
+    0.3
+   ],
+   "roughness": 0.882,
+   "metalness": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "limestone_c.ktx2",
+    "normal": "limestone_n.ktx2",
+    "orm": "limestone_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Warm buff limestone ashlar, 0.40 m courses, joint at V = 0. Bases, apartment house fronts, trim.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    1.1,
+    0.9625,
+    0.75
+   ]
+  },
+  "stucco": {
+   "color": [
+    0.42,
+    0.37,
+    0.3
+   ],
+   "roughness": 0.897,
+   "metalness": 0.0,
+   "size": [
+    2.5,
+    2.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "stucco_c.ktx2",
+    "normal": "stucco_n.ktx2",
+    "orm": "stucco_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.48,
+     0.39,
+     0.27
+    ],
+    "presets": {
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "sage": [
+      0.235,
+      0.275,
+      0.195
+     ],
+     "slate_blue": [
+      0.15,
+      0.195,
+      0.26
+     ],
+     "brick_paint": [
+      0.26,
+      0.08,
+      0.055
+     ],
+     "sand": [
+      0.48,
+      0.39,
+      0.27
+     ]
+    },
+    "ref": [
+     0.5242,
+     0.519,
+     0.5087
+    ]
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Painted cement render with patches and hairline cracks. Side walls, garden walls, rear extensions.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "turn"
+   }
+  },
+  "brick_red": {
+   "color": [
+    0.172,
+    0.084,
+    0.061
+   ],
+   "roughness": 0.878,
+   "metalness": 0.0,
+   "size": [
+    3.15,
+    3.24
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brick_red_c.ktx2",
+    "normal": "brick_red_n.ktx2",
+    "orm": "brick_red_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brick",
+   "ready": true,
+   "notes": "Narrow 19th century brick, thin joints, 48 courses per 3.24 m (6.75 cm each), 15 bricks per 3.15 m. Federal and Greek Revival fronts.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.43,
+    0.21,
+    0.1525
+   ]
+  },
+  "brick_dark": {
+   "color": [
+    0.096,
+    0.053,
+    0.041
+   ],
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "size": [
+    3.15,
+    3.24
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brick_dark_c.ktx2",
+    "normal": "brick_red_n.ktx2",
+    "orm": "brick_red_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brick",
+   "ready": true,
+   "notes": "Dark brown-red brick, soot in the joints. Same layout as brick_red, so they meet cleanly.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.24,
+    0.1325,
+    0.1025
+   ]
+  },
+  "brick_salmon": {
+   "color": [
+    0.238,
+    0.128,
+    0.091
+   ],
+   "roughness": 0.903,
+   "metalness": 0.0,
+   "size": [
+    3.0,
+    3.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brick_salmon_c.ktx2",
+    "normal": "brick_salmon_n.ktx2",
+    "orm": "brick_salmon_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "brick",
+   "ready": true,
+   "notes": "Soft handmade common brick with rough smeared mortar, about 44 courses per 3 m, irregular bond (from a photo scan). Rear walls, party walls above roofs, chimneys.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.595,
+    0.32,
+    0.2275
+   ]
+  },
+  "brick_painted": {
+   "color": [
+    0.56,
+    0.52,
+    0.44
+   ],
+   "roughness": 0.725,
+   "metalness": 0.0,
+   "size": [
+    3.0,
+    3.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brick_painted_c.ktx2",
+    "normal": "brick_salmon_n.ktx2",
+    "orm": "brick_painted_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.64,
+     0.57,
+     0.43
+    ],
+    "presets": {
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "sage": [
+      0.235,
+      0.275,
+      0.195
+     ],
+     "slate_blue": [
+      0.15,
+      0.195,
+      0.26
+     ],
+     "brick_paint": [
+      0.26,
+      0.08,
+      0.055
+     ],
+     "sand": [
+      0.48,
+      0.39,
+      0.27
+     ]
+    },
+    "ref": [
+     0.5147,
+     0.5095,
+     0.5018
+    ]
+   },
+   "surface": "brick",
+   "ready": true,
+   "notes": "Painted brick, worn through to brick here and there (the worn spots are not tinted).",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "clapboard": {
+   "color": [
+    0.5,
+    0.48,
+    0.43
+   ],
+   "roughness": 0.58,
+   "metalness": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "clapboard_c.ktx2",
+    "normal": "clapboard_n.ktx2",
+    "orm": "clapboard_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.36,
+     0.355,
+     0.335
+    ],
+    "presets": {
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "sage": [
+      0.235,
+      0.275,
+      0.195
+     ],
+     "slate_blue": [
+      0.15,
+      0.195,
+      0.26
+     ],
+     "brick_paint": [
+      0.26,
+      0.08,
+      0.055
+     ],
+     "sand": [
+      0.48,
+      0.39,
+      0.27
+     ]
+    },
+    "ref": [
+     0.5467,
+     0.5467,
+     0.5384
+    ]
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Horizontal painted boards, 0.12 m exposure (20 per repeat), board edge at V = 0, U along the board. The few old wooden houses.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "concrete_wall": {
+   "color": [
+    0.3,
+    0.28,
+    0.245
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "size": [
+    2.5,
+    2.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "concrete_wall_c.ktx2",
+    "normal": "concrete_wall_n.ktx2",
+    "orm": "concrete_wall_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "concrete",
+   "ready": true,
+   "notes": "Cast concrete with faint board lines and stains. Retaining walls, the Promenade structure, bulkheads.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.1,
+    "dirt": 1.0,
+    "streak": 1.0
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     1.1,
+     1.25
+    ]
+   },
+   "gain": [
+    0.75,
+    0.7,
+    0.6125
+   ]
+  },
+  "concrete_sidewalk": {
+   "color": [
+    0.27,
+    0.26,
+    0.238
+   ],
+   "roughness": 0.893,
+   "metalness": 0.0,
+   "size": [
+    3.0,
+    3.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "concrete_sidewalk_c.ktx2",
+    "normal": "concrete_sidewalk_n.ktx2",
+    "orm": "concrete_sidewalk_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "concrete",
+   "ready": true,
+   "notes": "New York sidewalk flags. The JOINTS ARE IN THE TEXTURE: 1.5 m squares, joints at U and V = 0, 1.5. Align UV to the kerb. Gum spots, stains, some tone difference per flag.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.675,
+    0.65,
+    0.595
+   ]
+  },
+  "bluestone": {
+   "color": [
+    0.128,
+    0.136,
+    0.144
+   ],
+   "roughness": 0.777,
+   "metalness": 0.0,
+   "size": [
+    4.2,
+    3.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "bluestone_c.ktx2",
+    "normal": "bluestone_n.ktx2",
+    "orm": "bluestone_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Old blue-grey slate slabs, about 1.4 x 1.5 m (3 x 2 per repeat). JOINTS ARE IN THE TEXTURE at U = 0, 1.4, 2.8 and V = 0, 1.5. Also fine for single copings: map inside one slab.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.32,
+    0.34,
+    0.36
+   ]
+  },
+  "granite_kerb": {
+   "color": [
+    0.255,
+    0.245,
+    0.228
+   ],
+   "roughness": 0.772,
+   "metalness": 0.0,
+   "size": [
+    1.5,
+    1.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "granite_kerb_c.ktx2",
+    "normal": "granite_kerb_n.ktx2",
+    "orm": "granite_kerb_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Speckled grey granite, dressed, scuffed. Kerbs, steps, base courses. No joints: model kerb stones 1.5 to 2.4 m long.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.6375,
+    0.6125,
+    0.57
+   ]
+  },
+  "asphalt_road": {
+   "color": [
+    0.074,
+    0.0725,
+    0.07
+   ],
+   "roughness": 0.903,
+   "metalness": 0.0,
+   "size": [
+    4.0,
+    4.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "asphalt_road_c.ktx2",
+    "normal": "asphalt_road_n.ktx2",
+    "orm": "asphalt_road_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "asphalt",
+   "ready": true,
+   "notes": "Worn city asphalt, stone showing, dust. Main road surface.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.185,
+    0.18125,
+    0.175
+   ]
+  },
+  "asphalt_old": {
+   "color": [
+    0.09,
+    0.086,
+    0.079
+   ],
+   "roughness": 0.919,
+   "metalness": 0.0,
+   "size": [
+    4.0,
+    4.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "asphalt_old_c.ktx2",
+    "normal": "asphalt_old_n.ktx2",
+    "orm": "asphalt_old_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "asphalt",
+   "ready": true,
+   "notes": "Older asphalt with cracks and darker tar repairs. Use in pieces beside asphalt_road, not over a whole street.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.225,
+    0.215,
+    0.1975
+   ]
+  },
+  "cobble": {
+   "color": [
+    0.17,
+    0.155,
+    0.14
+   ],
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "size": [
+    2.4,
+    2.4
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "cobble_c.ktx2",
+    "normal": "cobble_n.ktx2",
+    "orm": "cobble_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Belgian block: worn granite setts about 0.13 x 0.24 m in running bond, rows run along U. Mews and lanes.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.425,
+    0.3875,
+    0.35
+   ]
+  },
+  "hex_paver": {
+   "color": [
+    0.215,
+    0.2,
+    0.18
+   ],
+   "roughness": 0.861,
+   "metalness": 0.0,
+   "size": [
+    2.4,
+    2.0785
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "hex_paver_c.ktx2",
+    "normal": "hex_paver_n.ktx2",
+    "orm": "hex_paver_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "stone",
+   "ready": true,
+   "notes": "Promenade paving: hexagonal asphalt-stone pavers 0.20 m across flats, 12 x 12 rows per repeat. Keep the exact size ratio 2.4 : 2.0785 or the hexagons stretch.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.5375,
+    0.5,
+    0.45
+   ]
+  },
+  "soil": {
+   "color": [
+    0.07,
+    0.053,
+    0.039
+   ],
+   "roughness": 0.96,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "soil_c.ktx2",
+    "normal": "soil_n.ktx2",
+    "orm": "soil_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "grass",
+   "ready": true,
+   "notes": "Tree pits, planters. Dry crumbs, a few leaf bits.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.175,
+    0.1325,
+    0.0975
+   ]
+  },
+  "grass": {
+   "color": [
+    0.072,
+    0.092,
+    0.04
+   ],
+   "roughness": 0.92,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "grass_c.ktx2",
+    "normal": "grass_n.ktx2",
+    "orm": "grass_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "grass",
+   "ready": true,
+   "notes": "Short city lawn, uneven, seen as ground under grass cards.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.18,
+    0.23,
+    0.1
+   ]
+  },
+  "ivy_ground": {
+   "color": [
+    0.04,
+    0.062,
+    0.027
+   ],
+   "roughness": 0.698,
+   "metalness": 0.0,
+   "size": [
+    1.5,
+    1.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "ivy_ground_c.ktx2",
+    "normal": "ivy_ground_n.ktx2",
+    "orm": "ivy_ground_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "foliage",
+   "ready": true,
+   "notes": "Dense dark ivy, for beds and as the under-layer of ivy on walls.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.1,
+    0.155,
+    0.0675
+   ]
+  },
+  "roof_tar": {
+   "color": [
+    0.061,
+    0.0585,
+    0.0555
+   ],
+   "roughness": 0.892,
+   "metalness": 0.0,
+   "size": [
+    4.0,
+    4.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "roof_tar_c.ktx2",
+    "normal": "roof_tar_n.ktx2",
+    "orm": "roof_tar_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "tar",
+   "ready": true,
+   "notes": "Rolled roofing: 1 m strips with lapped, tarred seams along U (seams at V = 0, 1, 2, 3), dusty, patched.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     1.7,
+     2.0
+    ]
+   },
+   "gain": [
+    0.1525,
+    0.14625,
+    0.13875
+   ]
+  },
+  "roof_silver": {
+   "color": [
+    0.3,
+    0.297,
+    0.288
+   ],
+   "roughness": 0.558,
+   "metalness": 0.0,
+   "size": [
+    4.0,
+    4.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "roof_silver_c.ktx2",
+    "normal": "roof_silver_n.ktx2",
+    "orm": "roof_silver_orm.ktx2"
+   },
+   "b": "height",
+   "px": 2048,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "tar",
+   "ready": true,
+   "notes": "Aluminium-coated roof: the same strips brushed with grey-silver paint, dirty where water stands, worn to tar at seams. Metalness stays 0 on purpose.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     1.7,
+     2.0
+    ]
+   },
+   "gain": [
+    0.75,
+    0.7425,
+    0.72
+   ]
+  },
+  "roof_gravel": {
+   "color": [
+    0.24,
+    0.215,
+    0.18
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "roof_gravel_c.ktx2",
+    "normal": "roof_gravel_n.ktx2",
+    "orm": "roof_gravel_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "gravel",
+   "ready": true,
+   "notes": "Pea gravel in tar.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.6,
+    0.5375,
+    0.45
+   ]
+  },
+  "cornice_metal": {
+   "color": [
+    0.11,
+    0.066,
+    0.044
+   ],
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "cornice_metal_c.ktx2",
+    "normal": "cornice_metal_n.ktx2",
+    "orm": "cornice_metal_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.11,
+     0.066,
+     0.044
+    ],
+    "presets": {
+     "black_green": [
+      0.034,
+      0.046,
+      0.038
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "oxblood": [
+      0.098,
+      0.031,
+      0.03
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "forest": [
+      0.036,
+      0.082,
+      0.05
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "brown": [
+      0.11,
+      0.066,
+      0.044
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "teal_grey": [
+      0.11,
+      0.18,
+      0.18
+     ]
+    },
+    "ref": [
+     0.5256,
+     0.5225,
+     0.5172
+    ]
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Pressed sheet metal under many coats of paint, chips to primer and rust. Cornices, bay windows, dormers. Often painted like the brownstone (brown) or black_green.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "iron_black": {
+   "color": [
+    0.0347,
+    0.0339,
+    0.0338
+   ],
+   "roughness": 0.391,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "iron_black_c.ktx2",
+    "normal": "iron_black_n.ktx2",
+    "orm": "iron_black_orm.ktx2"
+   },
+   "b": "metal",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Thickly painted wrought and cast iron, glossy black with rust specks. Railings, fences, fire escapes, area gates, newels.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.08668,
+    0.08483,
+    0.08442
+   ]
+  },
+  "metal_galv": {
+   "color": [
+    0.4121,
+    0.4167,
+    0.4162
+   ],
+   "roughness": 0.465,
+   "metalness": 1.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "metal_galv_c.ktx2",
+    "normal": "metal_galv_n.ktx2",
+    "orm": "metal_galv_orm.ktx2"
+   },
+   "b": "metal",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Dull galvanised steel: ducts, vents, flashing, poles, chain-link.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    1.03034,
+    1.04169,
+    1.04058
+   ]
+  },
+  "metal_rust": {
+   "color": [
+    0.1,
+    0.06,
+    0.042
+   ],
+   "roughness": 0.906,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "metal_rust_c.ktx2",
+    "normal": "metal_rust_n.ktx2",
+    "orm": "metal_rust_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Fully rusted steel. Small parts, tank hoops, old brackets.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "turn"
+   },
+   "gain": [
+    0.25,
+    0.15,
+    0.105
+   ]
+  },
+  "metal_painted": {
+   "color": [
+    0.36,
+    0.355,
+    0.335
+   ],
+   "roughness": 0.466,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "metal_painted_c.ktx2",
+    "normal": "metal_painted_n.ktx2",
+    "orm": "metal_painted_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.36,
+     0.355,
+     0.335
+    ],
+    "presets": {
+     "black_green": [
+      0.034,
+      0.046,
+      0.038
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "oxblood": [
+      0.098,
+      0.031,
+      0.03
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "forest": [
+      0.036,
+      0.082,
+      0.05
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "brown": [
+      0.11,
+      0.066,
+      0.044
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "teal_grey": [
+      0.11,
+      0.18,
+      0.18
+     ],
+     "mustard": [
+      0.48,
+      0.29,
+      0.07
+     ],
+     "slate_blue": [
+      0.15,
+      0.195,
+      0.26
+     ],
+     "sage": [
+      0.235,
+      0.275,
+      0.195
+     ]
+    },
+    "ref": [
+     0.5533,
+     0.5499,
+     0.5443
+    ]
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Painted steel with small chips and scratches: bulkhead doors, mail boxes, lamp posts, hydrants, bins.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "copper_patina": {
+   "color": [
+    0.138,
+    0.215,
+    0.176
+   ],
+   "roughness": 0.798,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "copper_patina_c.ktx2",
+    "normal": "copper_patina_n.ktx2",
+    "orm": "copper_patina_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Green weathered copper with brown streaks. Bay roofs, a few cornices, flashings.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     0.9,
+     0.7
+    ]
+   },
+   "gain": [
+    0.345,
+    0.5375,
+    0.44
+   ]
+  },
+  "chrome": {
+   "color": [
+    0.56,
+    0.555,
+    0.545
+   ],
+   "roughness": 0.12,
+   "metalness": 1.0,
+   "size": [
+    1,
+    1
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Bright trim on vehicles, taps. No texture: vary roughness with dirt.",
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "car_paint": {
+   "color": [
+    0.36,
+    0.355,
+    0.335
+   ],
+   "roughness": 0.28,
+   "metalness": 0.0,
+   "size": [
+    1,
+    1
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.15,
+     0.16,
+     0.17
+    ],
+    "presets": {
+     "graphite": [
+      0.06,
+      0.062,
+      0.066
+     ],
+     "silver": [
+      0.42,
+      0.42,
+      0.41
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "dark_red": [
+      0.13,
+      0.03,
+      0.03
+     ],
+     "beige": [
+      0.42,
+      0.36,
+      0.27
+     ],
+     "taxi": [
+      0.64,
+      0.36,
+      0.04
+     ]
+    }
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "No texture. Clear coat over paint; the shared grime layer adds dust low down.",
+   "clearcoat": 1.0,
+   "clearcoatRoughness": 0.06,
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "wood_tank": {
+   "color": [
+    0.135,
+    0.103,
+    0.077
+   ],
+   "roughness": 0.895,
+   "metalness": 0.0,
+   "size": [
+    1.6,
+    3.2
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "wood_tank_c.ktx2",
+    "normal": "wood_tank_n.ktx2",
+    "orm": "wood_tank_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Weathered vertical staves about 0.13 m wide (12 per repeat), grey-brown, water stains. V runs along the stave. Water towers.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.3375,
+    0.2575,
+    0.1925
+   ]
+  },
+  "wood_deck": {
+   "color": [
+    0.215,
+    0.18,
+    0.143
+   ],
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "wood_deck_c.ktx2",
+    "normal": "wood_deck_n.ktx2",
+    "orm": "wood_deck_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Weathered deck boards 0.14 m wide with gaps, running along U. Roof decks, planter boxes.",
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.5375,
+    0.45,
+    0.3575
+   ]
+  },
+  "wood_painted": {
+   "color": [
+    0.034,
+    0.046,
+    0.038
+   ],
+   "roughness": 0.392,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "wood_painted_c.ktx2",
+    "normal": "wood_painted_n.ktx2",
+    "orm": "wood_painted_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.034,
+     0.046,
+     0.038
+    ],
+    "presets": {
+     "black_green": [
+      0.034,
+      0.046,
+      0.038
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "oxblood": [
+      0.098,
+      0.031,
+      0.03
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "forest": [
+      0.036,
+      0.082,
+      0.05
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "putty": [
+      0.42,
+      0.37,
+      0.29
+     ],
+     "brown": [
+      0.11,
+      0.066,
+      0.044
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "teal_grey": [
+      0.11,
+      0.18,
+      0.18
+     ]
+    },
+    "ref": [
+     0.5543,
+     0.5509,
+     0.5444
+    ]
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Many coats of paint over wood, faint grain along V, worn at chips. Doors, window frames and sashes, shutters, wooden cornices.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "wood_bare": {
+   "color": [
+    0.225,
+    0.16,
+    0.11
+   ],
+   "roughness": 0.718,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "wood_bare_c.ktx2",
+    "normal": "wood_bare_n.ktx2",
+    "orm": "wood_bare_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Weathered hardwood slats, grain along U: benches, crates, handrails.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    0.5625,
+    0.4,
+    0.275
+   ]
+  },
+  "bark_plane": {
+   "color": [
+    0.232,
+    0.212,
+    0.16
+   ],
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "size": [
+    1.5,
+    1.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "bark_plane_c.ktx2",
+    "normal": "bark_plane_n.ktx2",
+    "orm": "bark_plane_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "London plane: flaking patches of olive, cream and grey. V up the trunk.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     0.55,
+     0.65
+    ]
+   },
+   "gain": [
+    0.58,
+    0.53,
+    0.4
+   ]
+  },
+  "bark_rough": {
+   "color": [
+    0.115,
+    0.092,
+    0.07
+   ],
+   "roughness": 0.941,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "bark_rough_c.ktx2",
+    "normal": "bark_rough_n.ktx2",
+    "orm": "bark_rough_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Deeply ridged bark (honey locust, oak, linden). V up the trunk.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     0.37,
+     0.41
+    ]
+   },
+   "gain": [
+    0.2875,
+    0.23,
+    0.175
+   ]
+  },
+  "bark_smooth": {
+   "color": [
+    0.15,
+    0.13,
+    0.108
+   ],
+   "roughness": 0.813,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "bark_smooth_c.ktx2",
+    "normal": "bark_smooth_n.ktx2",
+    "orm": "bark_smooth_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "wood",
+   "ready": true,
+   "notes": "Smoother grey-brown bark (callery pear, young ginkgo, cherry). V up the trunk.",
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "shift",
+    "metres": [
+     0.37,
+     0.41
+    ]
+   },
+   "gain": [
+    0.375,
+    0.325,
+    0.27
+   ]
+  },
+  "leaves": {
+   "color": [
+    0.057,
+    0.106,
+    0.028
+   ],
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "size": [
+    1,
+    1
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "../world/trees/leaves_c.ktx2",
+    "normal": "../world/trees/leaves_n.ktx2",
+    "orm": "../world/trees/leaves_orm.ktx2"
+   },
+   "b": "light",
+   "px": 4096,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "foliage",
+   "ready": true,
+   "notes": "Cut-out atlas of 8 x 4 cells made by TREES: branch ends of the street trees, ivy, wisteria, privet, hydrangea, geranium, grass, weeds, fallen leaves. UV 0..1 over the atlas and NOT in metres: take square and true width of a cell from `cells` in library.json, or use `gm.card()`.",
+   "alphaTest": 0.5,
+   "doubleSided": true,
+   "translucency": 0.5,
+   "uv": "atlas",
+   "gain": [
+    1,
+    1,
+    1
+   ],
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "cells": {
+    "plane_a": {
+     "uv": [
+      0.0,
+      0.75,
+      0.125,
+      1.0
+     ],
+     "metres": 0.7368,
+     "stem": 0.0677,
+     "box": [
+      0.0957,
+      0.0664,
+      0.793,
+      0.7637
+     ],
+     "what": "London plane, branch end"
+    },
+    "plane_b": {
+     "uv": [
+      0.125,
+      0.75,
+      0.25,
+      1.0
+     ],
+     "metres": 0.6626,
+     "stem": 0.0303,
+     "box": [
+      0.1562,
+      0.0293,
+      0.9355,
+      0.8965
+     ],
+     "what": "London plane, branch end, larger leaves"
+    },
+    "plane_c": {
+     "uv": [
+      0.25,
+      0.75,
+      0.375,
+      1.0
+     ],
+     "metres": 0.577,
+     "stem": 0.0505,
+     "box": [
+      0.1074,
+      0.0488,
+      0.9434,
+      0.9336
+     ],
+     "what": "London plane, branch end, more leaves"
+    },
+    "plane_L": {
+     "uv": [
+      0.375,
+      0.75,
+      0.5,
+      1.0
+     ],
+     "metres": 1.2441,
+     "stem": 0.0516,
+     "box": [
+      0.1113,
+      0.0508,
+      0.8418,
+      0.9395
+     ],
+     "what": "London plane, whole branch for trees further away"
+    },
+    "locust_a": {
+     "uv": [
+      0.5,
+      0.75,
+      0.625,
+      1.0
+     ],
+     "metres": 0.6216,
+     "stem": 0.0577,
+     "box": [
+      0.0996,
+      0.0566,
+      0.9004,
+      0.9297
+     ],
+     "what": "honey locust, branch end"
+    },
+    "locust_b": {
+     "uv": [
+      0.625,
+      0.75,
+      0.75,
+      1.0
+     ],
+     "metres": 0.6042,
+     "stem": 0.0844,
+     "box": [
+      0.1113,
+      0.084,
+      0.873,
+      0.9141
+     ],
+     "what": "honey locust, branch end, narrower"
+    },
+    "locust_L": {
+     "uv": [
+      0.75,
+      0.75,
+      0.875,
+      1.0
+     ],
+     "metres": 1.1476,
+     "stem": 0.052,
+     "box": [
+      0.0879,
+      0.0508,
+      0.8262,
+      0.9512
+     ],
+     "what": "honey locust, whole branch"
+    },
+    "linden_a": {
+     "uv": [
+      0.875,
+      0.75,
+      1.0,
+      1.0
+     ],
+     "metres": 0.4942,
+     "stem": 0.0422,
+     "box": [
+      0.125,
+      0.041,
+      0.9102,
+      0.8652
+     ],
+     "what": "linden, branch end"
+    },
+    "pinoak_a": {
+     "uv": [
+      0.0,
+      0.5,
+      0.125,
+      0.75
+     ],
+     "metres": 0.5475,
+     "stem": 0.0303,
+     "box": [
+      0.0586,
+      0.0293,
+      0.9023,
+      0.8496
+     ],
+     "what": "pin oak, branch end"
+    },
+    "pinoak_b": {
+     "uv": [
+      0.125,
+      0.5,
+      0.25,
+      0.75
+     ],
+     "metres": 0.5669,
+     "stem": 0.0302,
+     "box": [
+      0.0996,
+      0.0293,
+      0.9336,
+      0.8789
+     ],
+     "what": "pin oak, branch end, looser"
+    },
+    "pinoak_L": {
+     "uv": [
+      0.25,
+      0.5,
+      0.375,
+      0.75
+     ],
+     "metres": 1.0879,
+     "stem": 0.0771,
+     "box": [
+      0.1406,
+      0.0605,
+      0.8789,
+      0.9707
+     ],
+     "what": "pin oak, whole branch"
+    },
+    "linden_b": {
+     "uv": [
+      0.375,
+      0.5,
+      0.5,
+      0.75
+     ],
+     "metres": 0.5135,
+     "stem": 0.0301,
+     "box": [
+      0.0938,
+      0.0293,
+      0.8594,
+      0.8711
+     ],
+     "what": "linden, branch end, fuller"
+    },
+    "pear_a": {
+     "uv": [
+      0.5,
+      0.5,
+      0.625,
+      0.75
+     ],
+     "metres": 0.3825,
+     "stem": 0.0313,
+     "box": [
+      0.0664,
+      0.0312,
+      0.8828,
+      0.9258
+     ],
+     "what": "callery pear, branch end"
+    },
+    "pear_b": {
+     "uv": [
+      0.625,
+      0.5,
+      0.75,
+      0.75
+     ],
+     "metres": 0.3914,
+     "stem": 0.0301,
+     "box": [
+      0.041,
+      0.0293,
+      0.9082,
+      0.9004
+     ],
+     "what": "callery pear, branch end, looser"
+    },
+    "pear_L": {
+     "uv": [
+      0.75,
+      0.5,
+      0.875,
+      0.75
+     ],
+     "metres": 0.9191,
+     "stem": 0.0302,
+     "box": [
+      0.2246,
+      0.0293,
+      0.8789,
+      0.998
+     ],
+     "what": "callery pear, whole branch"
+    },
+    "linden_L": {
+     "uv": [
+      0.875,
+      0.5,
+      1.0,
+      0.75
+     ],
+     "metres": 0.989,
+     "stem": 0.0486,
+     "box": [
+      0.1953,
+      0.0469,
+      0.8555,
+      0.9648
+     ],
+     "what": "linden, whole branch"
+    },
+    "ginkgo_a": {
+     "uv": [
+      0.0,
+      0.25,
+      0.125,
+      0.5
+     ],
+     "metres": 0.4217,
+     "stem": 0.0302,
+     "box": [
+      0.1191,
+      0.0293,
+      0.918,
+      0.9863
+     ],
+     "what": "ginkgo, branch end"
+    },
+    "ginkgo_b": {
+     "uv": [
+      0.125,
+      0.25,
+      0.25,
+      0.5
+     ],
+     "metres": 0.476,
+     "stem": 0.0301,
+     "box": [
+      0.1562,
+      0.0293,
+      0.9629,
+      0.7891
+     ],
+     "what": "ginkgo, branch end, fuller"
+    },
+    "ginkgo_L": {
+     "uv": [
+      0.25,
+      0.25,
+      0.375,
+      0.5
+     ],
+     "metres": 0.9106,
+     "stem": 0.0338,
+     "box": [
+      0.1133,
+      0.0332,
+      0.8555,
+      0.9883
+     ],
+     "what": "ginkgo, whole branch"
+    },
+    "elm_a": {
+     "uv": [
+      0.375,
+      0.25,
+      0.5,
+      0.5
+     ],
+     "metres": 0.4275,
+     "stem": 0.0307,
+     "box": [
+      0.084,
+      0.0293,
+      0.8828,
+      0.8477
+     ],
+     "what": "elm, branch end"
+    },
+    "ivy_a": {
+     "uv": [
+      0.5,
+      0.25,
+      0.625,
+      0.5
+     ],
+     "metres": 0.6979,
+     "stem": 0.1022,
+     "box": [
+      0.1191,
+      0.0801,
+      0.875,
+      0.8828
+     ],
+     "what": "English ivy, dense patch on a wall"
+    },
+    "ivy_b": {
+     "uv": [
+      0.625,
+      0.25,
+      0.75,
+      0.5
+     ],
+     "metres": 0.7096,
+     "stem": 0.2136,
+     "box": [
+      0.1934,
+      0.1211,
+      0.7637,
+      0.9941
+     ],
+     "what": "English ivy, hanging strands"
+    },
+    "wisteria_a": {
+     "uv": [
+      0.75,
+      0.25,
+      0.875,
+      0.5
+     ],
+     "metres": 0.9472,
+     "stem": 0.0655,
+     "box": [
+      0.0977,
+      0.0645,
+      0.8516,
+      0.7891
+     ],
+     "what": "wisteria, leaves"
+    },
+    "elm_L": {
+     "uv": [
+      0.875,
+      0.25,
+      1.0,
+      0.5
+     ],
+     "metres": 0.9543,
+     "stem": 0.0304,
+     "box": [
+      0.1406,
+      0.0293,
+      0.832,
+      0.9824
+     ],
+     "what": "elm, whole branch"
+    },
+    "privet_a": {
+     "uv": [
+      0.0,
+      0.0,
+      0.125,
+      0.25
+     ],
+     "metres": 0.2573,
+     "stem": 0.0309,
+     "box": [
+      0.1543,
+      0.0293,
+      0.9297,
+      0.9863
+     ],
+     "what": "privet twig for hedges"
+    },
+    "hydrangea_a": {
+     "uv": [
+      0.125,
+      0.0,
+      0.25,
+      0.25
+     ],
+     "metres": 0.6076,
+     "stem": 0.03,
+     "box": [
+      0.0352,
+      0.127,
+      0.9023,
+      0.8418
+     ],
+     "what": "hydrangea with a blue and a white flower head"
+    },
+    "hydrangea_b": {
+     "uv": [
+      0.25,
+      0.0,
+      0.375,
+      0.25
+     ],
+     "metres": 0.4537,
+     "stem": 0.0304,
+     "box": [
+      0.0684,
+      0.0293,
+      0.916,
+      0.9746
+     ],
+     "what": "hydrangea, leaves only"
+    },
+    "geranium_a": {
+     "uv": [
+      0.375,
+      0.0,
+      0.5,
+      0.25
+     ],
+     "metres": 0.4317,
+     "stem": 0.03,
+     "box": [
+      0.0508,
+      0.1113,
+      0.9199,
+      0.75
+     ],
+     "what": "red geraniums, window boxes"
+    },
+    "grass_a": {
+     "uv": [
+      0.5,
+      0.0,
+      0.625,
+      0.25
+     ],
+     "metres": 0.53,
+     "stem": 0.0325,
+     "box": [
+      0.1992,
+      0.0293,
+      0.9766,
+      0.5469
+     ],
+     "what": "tuft of short grass"
+    },
+    "grass_b": {
+     "uv": [
+      0.625,
+      0.0,
+      0.75,
+      0.25
+     ],
+     "metres": 1.0566,
+     "stem": 0.0311,
+     "box": [
+      0.0293,
+      0.0293,
+      0.9629,
+      0.8555
+     ],
+     "what": "tall ornamental grass"
+    },
+    "weed_a": {
+     "uv": [
+      0.75,
+      0.0,
+      0.875,
+      0.25
+     ],
+     "metres": 0.4825,
+     "stem": 0.0319,
+     "box": [
+      0.2266,
+      0.0293,
+      0.9766,
+      0.6387
+     ],
+     "what": "weed from a pavement crack"
+    },
+    "fallen": {
+     "uv": [
+      0.875,
+      0.0,
+      1.0,
+      0.25
+     ],
+     "metres": 0.5319,
+     "stem": 0.03,
+     "box": [
+      0.0664,
+      0.043,
+      0.9531,
+      0.9473
+     ],
+     "what": "nine single leaves, 3 x 3, some yellow or brown: for the ground and falling leaves"
+    }
+   }
+  },
+  "brass": {
+   "color": [
+    0.62,
+    0.4,
+    0.16
+   ],
+   "roughness": 0.35,
+   "metalness": 1.0,
+   "size": [
+    0.5,
+    0.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "brass_c.ktx2",
+    "normal": "brass_n.ktx2",
+    "orm": "brass_orm.ktx2"
+   },
+   "b": "metal",
+   "px": 512,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Old lacquered brass with rubbed and browned places: lamps, door plates, knobs, taps, letter slots. Small parts only.",
+   "vary": {
+    "macro": 0.07,
+    "piece": 0.08,
+    "dirt": 0.8,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   },
+   "gain": [
+    1.55,
+    1.0,
+    0.4
+   ]
+  },
+  "glass_window": {
+   "color": [
+    0.04,
+    0.044,
+    0.046
+   ],
+   "roughness": 0.06,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 0.25,
+   "maps": {
+    "normal": "glass_window_n.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "glass",
+   "ready": true,
+   "notes": "House panes: reflection over what is behind (see-through, about 85%). Curtains (fabric_curtain) and window_room sit behind it. The normal map gives old wavy glass: keep it weak. 1 UV unit = 1 m; lay UV per window from the sill corner.",
+   "kind": "window",
+   "ior": 1.52,
+   "transparent": true,
+   "opacity": 0.15,
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "glass_clear": {
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "roughness": 0.04,
+   "metalness": 0.0,
+   "size": [
+    1,
+    1
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "glass",
+   "ready": true,
+   "notes": "Really transparent: lamp globes, car windows, bus shelters. Costs sorting, use sparingly.",
+   "transparent": true,
+   "opacity": 0.18,
+   "ior": 1.5,
+   "doubleSided": true,
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "fabric_awning": {
+   "color": [
+    0.036,
+    0.082,
+    0.05
+   ],
+   "roughness": 0.884,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "fabric_awning_c.ktx2",
+    "normal": "fabric_awning_n.ktx2",
+    "orm": "fabric_awning_orm.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.036,
+     0.082,
+     0.05
+    ],
+    "presets": {
+     "forest": [
+      0.036,
+      0.082,
+      0.05
+     ],
+     "oxblood": [
+      0.098,
+      0.031,
+      0.03
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "sand": [
+      0.48,
+      0.39,
+      0.27
+     ]
+    },
+    "ref": [
+     0.5488,
+     0.5461,
+     0.5406
+    ]
+   },
+   "surface": "fabric",
+   "ready": true,
+   "notes": "Coarse canvas with fading and dust. Awnings, tarpaulins, umbrellas.",
+   "doubleSided": true,
+   "vary": {
+    "macro": 0.1,
+    "piece": 0.08,
+    "dirt": 1.0,
+    "streak": 0.5
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "fabric_curtain": {
+   "color": [
+    0.56,
+    0.52,
+    0.44
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.64,
+     0.57,
+     0.43
+    ],
+    "presets": {
+     "cream": [
+      0.64,
+      0.57,
+      0.43
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "sand": [
+      0.48,
+      0.39,
+      0.27
+     ],
+     "dove_grey": [
+      0.36,
+      0.355,
+      0.335
+     ],
+     "sage": [
+      0.235,
+      0.275,
+      0.195
+     ],
+     "slate_blue": [
+      0.15,
+      0.195,
+      0.26
+     ],
+     "oxblood": [
+      0.098,
+      0.031,
+      0.03
+     ]
+    }
+   },
+   "surface": "fabric",
+   "ready": true,
+   "notes": "Curtains and roller blinds behind windows. No texture. Asked for by FACADES.",
+   "doubleSided": true,
+   "translucency": 0.35,
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "window_room": {
+   "color": [
+    0.09,
+    0.078,
+    0.064
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "size": [
+    1,
+    1
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "glass",
+   "ready": true,
+   "notes": "Opaque quad 20 cm behind the glass; the RENDER shader draws a fake parallax room (interior mapping). No texture. Asked for by FACADES.",
+   "kind": "room",
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "rubber": {
+   "color": [
+    0.034,
+    0.033,
+    0.032
+   ],
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "size": [
+    0.5,
+    0.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "tar",
+   "ready": true,
+   "notes": "Tyres, hoses, mats. No texture.",
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "plastic_dark": {
+   "color": [
+    0.038,
+    0.038,
+    0.04
+   ],
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "size": [
+    0.5,
+    0.5
+   ],
+   "normalStrength": 1.0,
+   "maps": {},
+   "b": "height",
+   "px": 0,
+   "tint": {
+    "mode": "vary"
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Bin bags (lower roughness by dirt), car trim, cable covers. No texture.",
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "paint_line": {
+   "color": [
+    0.56,
+    0.545,
+    0.5
+   ],
+   "roughness": 0.757,
+   "metalness": 0.0,
+   "size": [
+    2.0,
+    2.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "color": "paint_line_c.ktx2",
+    "normal": "paint_line_n.ktx2",
+    "orm": "paint_line_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.56,
+     0.545,
+     0.5
+    ],
+    "presets": {
+     "white": [
+      0.56,
+      0.545,
+      0.5
+     ],
+     "yellow": [
+      0.52,
+      0.31,
+      0.045
+     ]
+    },
+    "ref": [
+     0.5315,
+     0.5263,
+     0.5157
+    ]
+   },
+   "surface": "asphalt",
+   "ready": true,
+   "notes": "Worn road markings: colour map has an alpha channel with the worn-away shape. Put quads 4 mm above the road, or use polygon offset.",
+   "decal": true,
+   "alphaTest": 0.0,
+   "transparent": true,
+   "vary": {
+    "macro": 0.16,
+    "piece": 0.06,
+    "dirt": 1.0,
+    "streak": 0.0
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "sign_enamel": {
+   "color": [
+    0.036,
+    0.12,
+    0.07
+   ],
+   "roughness": 0.221,
+   "metalness": 0.0,
+   "size": [
+    1.0,
+    1.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "normal": "sign_enamel_n.ktx2",
+    "orm": "sign_enamel_orm.ktx2"
+   },
+   "b": "paint",
+   "px": 1024,
+   "tint": {
+    "mode": "paint",
+    "default": [
+     0.036,
+     0.12,
+     0.07
+    ],
+    "presets": {
+     "street_green": [
+      0.036,
+      0.12,
+      0.07
+     ],
+     "white": [
+      0.72,
+      0.7,
+      0.65
+     ],
+     "navy": [
+      0.036,
+      0.05,
+      0.09
+     ],
+     "red": [
+      0.33,
+      0.036,
+      0.032
+     ],
+     "black": [
+      0.036,
+      0.035,
+      0.034
+     ],
+     "amber": [
+      0.72,
+      0.33,
+      0.06
+     ]
+    }
+   },
+   "surface": "metal",
+   "ready": true,
+   "notes": "Glossy enamel with small chips. For lettering use your own X_ texture.",
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  },
+  "water": {
+   "color": [
+    0.03,
+    0.04,
+    0.038
+   ],
+   "roughness": 0.08,
+   "metalness": 0.0,
+   "size": [
+    12.0,
+    12.0
+   ],
+   "normalStrength": 1.0,
+   "maps": {
+    "normal": "water_n.ktx2"
+   },
+   "b": "height",
+   "px": 1024,
+   "tint": {
+    "mode": "none"
+   },
+   "surface": "water",
+   "ready": true,
+   "notes": "East River. Only a tiling wave normal map; the skyline and river owner animates two scrolling copies.",
+   "kind": "water",
+   "ior": 1.33,
+   "vary": {
+    "macro": 0.03,
+    "piece": 0.05,
+    "dirt": 0.6,
+    "streak": 0.15
+   },
+   "repeat": {
+    "mode": "none"
+   }
+  }
+ }
+}

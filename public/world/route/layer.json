@@ -1,0 +1,11 @@
+{
+ "name": "route",
+ "models": [
+  "route.glb"
+ ],
+ "colliders": "colliders.json",
+ "place": [
+  "rt_*"
+ ],
+ "code": true
+}

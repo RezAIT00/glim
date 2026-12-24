@@ -1,0 +1,13 @@
+{
+  "_": "The one source for sun, sky and exposure. Read by the game and by the Blender bake. Owner: render.",
+  "_units": "sun.irradiance = linear sRGB irradiance on a surface facing the sun (same number as a Blender sun lamp strength x colour). sky radiance = public/render/sky_light.hdr as it is (Blender world strength 1.0).",
+  "sunDir": [-0.732, 0.559, -0.389],
+  "sunIrradiance": [5.3, 4.55, 3.55],
+  "sunAngleDeg": 0.9,
+  "skyHorizontalLuminance": 0.95,
+  "groundAlbedo": [0.17, 0.155, 0.135],
+  "_shade": "gain, reference, power, neutral: the game raises the baked light by gain * (reference / mean radiance at that place) ^ power (1 to 5 times) and pulls its colour this far to grey. The bake itself stays physical.",
+  "shade": [1.2, 0.2, 0.6, 0.5],
+  "exposure": 2.65,
+  "haze": { "color": [0.50, 0.62, 0.78], "sunColor": [1.0, 0.86, 0.66], "distance": 5200, "height": 420 }
+}

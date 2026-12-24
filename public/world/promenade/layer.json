@@ -1,0 +1,21 @@
+{
+ "name": "promenade",
+ "models": [
+  "../props/kit.glb",
+  "../trees/plants.glb",
+  "../trees/young.glb",
+  "../trees/pear.glb",
+  "../trees/locust.glb",
+  "kit.glb",
+  "deck.glb"
+ ],
+ "instances": "instances.json",
+ "code": true,
+ "colliders": "colliders.json",
+ "hides": [
+  "greybox/gb_deck",
+  "greybox/gb_beds",
+  "greybox/gb_railing",
+  "greybox/gb_highway"
+ ]
+}

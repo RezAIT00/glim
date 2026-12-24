@@ -1,0 +1,13 @@
+<!-- First picture, before any script has arrived: the same letters in the same place as src/ui (mark.ts, style.css), so nothing jumps.
+     Goes into index.html in place of the old #boot element and its styles. Owner: ui. -->
+<style>
+#boot{position:fixed;inset:0;background:#0b121a;z-index:5;color:#f5eedf;font-size:clamp(15px,min(1.95vh,1.55vw),46px)}
+@media (max-height:638px) and (min-width:640px){#boot{font-size:max(10px,min(2.2vh,1.9vw))}}
+#boot .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}#boot .still.in{opacity:1}
+#boot .g{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,15,22,.82),rgba(9,15,22,.55) 15vh,rgba(9,15,22,.2) 32vh,rgba(9,15,22,0) 50vh)}
+#boot svg{position:absolute;left:calc(4em + max(0px,(100vw - 200vh)/2));bottom:calc(4em + 1.9em + 3.328em);width:18.944em;height:6.4em;overflow:visible}
+#boot .f{animation:bootf 1.5s ease-in-out infinite alternate}
+@keyframes bootf{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#boot .f{animation:none}}
+</style>
+<div id="boot" role="status" aria-label="Loading"><img class="still" alt="" src="/ui/title.webp" fetchpriority="high" onload="this.className='still in'"><i class="g"></i><svg viewBox="0 0 296 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M75.5 21.6A38 41.5 0 1 0 83.6 55H57"/><path d="M112.5 8.5V91.5H171"/><path d="M204.5 91.5V8.5L246 62L287.5 8.5V91.5"/></g><rect x="140" y="19.200" width="19" height="56" rx="3" fill="#f5eedf" opacity=".26"/><path class="f" fill="#ffb454" d="M140.600 74C139 66 141.300 61 145.800 56C148.500 52.700 150.100 48.500 149.800 43.400C154.800 47.900 159.300 57 159.300 65.500C159.300 69 158.600 71.800 157.800 74Z"/></svg></div>

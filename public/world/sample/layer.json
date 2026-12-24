@@ -1,0 +1,13 @@
+{
+ "name": "sample",
+ "models": [
+  "../facades/kit.glb",
+  "shells.glb"
+ ],
+ "instances": "instances.json",
+ "colliders": "colliders.json",
+ "place": [
+  "static_street",
+  "static_litter"
+ ]
+}

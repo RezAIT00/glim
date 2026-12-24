@@ -1,0 +1,13 @@
+{ "patience": 12, "layers": [
+  { "name": "greybox", "required": true, "mb": 1.3 },
+  { "name": "route", "required": true, "mb": 0.1 },
+  { "name": "props/beacons", "required": true, "mb": 1.3 },
+  { "name": "facades", "soon": true, "mb": 14 },
+  { "name": "ground", "soon": true, "mb": 5 },
+  { "name": "roofs", "soon": true, "mb": 9.8 },
+  { "name": "trees", "soon": true, "mb": 11.3 },
+  { "name": "skyline", "soon": true, "mb": 6.2 },
+  { "name": "promenade", "soon": true, "mb": 0.8 },
+  { "name": "props", "soon": true, "mb": 9.6 },
+  { "name": "rooflife", "soon": true, "mb": 5 }
+] }

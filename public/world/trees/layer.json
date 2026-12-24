@@ -1,0 +1,36 @@
+{
+ "name": "trees",
+ "models": [
+  "plane.glb",
+  "locust.glb",
+  "pinoak.glb",
+  "pear.glb",
+  "ginkgo.glb",
+  "linden.glb",
+  "elm.glb",
+  "young.glb",
+  "tall.glb",
+  "plants.glb"
+ ],
+ "instances": "instances.json",
+ "colliders": "colliders.json",
+ "hides": [
+  "facades/shrub",
+  "facades/ivy",
+  "facades/ivy_b",
+  "facades/pot_a",
+  "facades/pot_b",
+  "facades/window_box",
+  "ground/shrub",
+  "ground/ivy",
+  "ground/ivy_b",
+  "ground/pot_a",
+  "ground/pot_b",
+  "roofs/shrub",
+  "roofs/pot_a",
+  "roofs/pot_b",
+  "route/rt_garden_hedge_1",
+  "route/rt_garden_hedge_2",
+  "route/rt_garden_hedge_3"
+ ]
+}

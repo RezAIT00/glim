@@ -1,0 +1,289 @@
+/* GLIM interface. Owner: ui. Everything hangs from one place: the lower left corner, where the flame stands. */
+@font-face { font-family: 'Glim Sign'; src: url('./fonts/national-park.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+
+#ui {
+  --enamel: #f5eedf; --ink: #0d151e; --plate: #14263a; --flame: #ffb454; --hot: 0;
+  --m: 4em; /* margin */
+  font: 600 clamp(15px, min(1.95vh, 1.55vw), 46px)/1.3 'Glim Sign', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: .012em; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum', 'lnum';
+  color: var(--enamel); position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden;
+  -webkit-font-smoothing: antialiased; user-select: none; contain: strict;
+}
+/* A very low window: smaller letters, so that the settings and the controls still fit above their last line. */
+@media (max-height: 638px) and (min-width: 640px) { #ui { font-size: max(10px, min(2.2vh, 1.9vw)); } }
+#ui *, #ui *::before, #ui *::after { box-sizing: border-box; }
+:where(#ui button) { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+#ui [hidden] { display: none !important; }
+/* Very wide screens: keep everything within a 2:1 frame, where the eye is. */
+.frame { position: absolute; inset: 0 max(0px, calc((100vw - 200vh) / 2)); }
+.soft { text-shadow: 0 0 .1em rgba(9, 15, 22, .75), 0 .04em .5em rgba(9, 15, 22, .6); }
+
+/* ---- shade: the only thing between text and a bright sky */
+.shade { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.shade.foot { background: linear-gradient(to top, rgba(9, 15, 22, .82), rgba(9, 15, 22, .55) 15vh, rgba(9, 15, 22, .2) 32vh, rgba(9, 15, 22, 0) 50vh); }
+/* Results: two quiet corners, one behind the time and one behind the table. The middle, where Glim leans on the railing, stays in the light. */
+.shade.foot.tall { --in: max(0px, calc((100vw - 200vh) / 2)); background: radial-gradient(ellipse calc(54vw + var(--in)) 76vh at 0% 100%, rgba(9, 15, 22, .84), rgba(9, 15, 22, .74) 42%, rgba(9, 15, 22, .46) 70%, rgba(9, 15, 22, .15) 89%, rgba(9, 15, 22, 0)), radial-gradient(ellipse calc(36vw + var(--in)) 100vh at 100% 100%, rgba(9, 15, 22, .76), rgba(9, 15, 22, .7) 55%, rgba(9, 15, 22, .46) 78%, rgba(9, 15, 22, .14) 93%, rgba(9, 15, 22, 0)); }
+.shade.side { --in: max(0px, calc((100vw - 200vh) / 2)); background: linear-gradient(to right, rgba(9, 15, 22, .88), rgba(9, 15, 22, .8) calc(var(--in) + 44em), rgba(9, 15, 22, .4) calc(var(--in) + 55em), rgba(9, 15, 22, 0) calc(var(--in) + 74em)); }
+.shade.side.wide { background: rgba(9, 15, 22, .82); }
+.shade.all { background: rgba(9, 15, 22, .34); }
+.shade.night { background: #0b121a; transition: opacity 1.3s cubic-bezier(.4, 0, .3, 1); }
+.shade.on { opacity: 1; }
+/* The title picture as a still, from the first second on. */
+.night .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; } .night .still.in { opacity: 1; }
+/* The rehearsal of uiWarm (index.ts): everything is really drawn, nobody can see it. */
+.warming .frame > :not(.boot-in), .warming .boot-in .row > *, .warming .goal, .warming > .shade { opacity: .006 !important; visibility: visible !important; transition: none !important; }
+.warming .hud > * { opacity: 1 !important; } .warming > .shade.night { opacity: .99 !important; } /* only the shades themselves, not the dark under the letters inside the night */
+/* What is fading away takes no more clicks: they belong to what is coming. */
+.stage:not(.on) *, .page:not(.on), .page:not(.on) * { pointer-events: none !important; }
+/* The photo camera sees only the city. */
+.frame { transition: opacity .2s; } .photo .frame { opacity: 0; }
+/* A blink between two places covers the words too, so that both sides change unseen. */
+.shade.cut { z-index: 2; } .shade.cut .still { opacity: 0; transition-duration: .15s; }
+.shade.cut.on ~ .frame .stage:not(.on) { transition: none; } /* the old words are gone at once, not still fading when the light comes back */
+
+/* ---- the wick */
+.wick { position: relative; width: 1em; }
+.w-glass { position: absolute; inset: 0; overflow: hidden; border-radius: .16em .16em .2em .2em; background: color-mix(in srgb, var(--enamel) 26%, transparent); }
+.w-col { position: absolute; inset: 0; background: color-mix(in srgb, #fff6e2 calc(var(--hot) * 100%), var(--flame)); }
+.w-tip { position: absolute; left: -.2em; top: -1.79em; width: 1.4em; height: 1.86em; transform-origin: 50% 97%; }
+.w-tip svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 97%; animation: lick 2.3s ease-in-out infinite; }
+.w-f { fill: color-mix(in srgb, #fff6e2 calc(var(--hot) * 100%), var(--flame)); }
+.w-c { fill: #fff3dc; opacity: .8; }
+.w-halo { position: absolute; left: 50%; top: 40%; width: 9em; height: 9em; margin: -4.5em; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 180, 84, .38), rgba(255, 180, 84, .1) 45%, rgba(255, 180, 84, 0)); opacity: 0; transition: opacity .8s; }
+.w-o { fill: none; stroke: #0d151e; stroke-opacity: .5; stroke-width: 34; display: none; }
+.lamp .w-o, .cue .w-o { display: block; }
+.w-out .w-tip { opacity: 0; }
+@keyframes lick {
+  0%, 100% { transform: skewX(0) scale(1, 1); } 18% { transform: skewX(-3deg) scale(.98, 1.05); } 37% { transform: skewX(2.5deg) scale(1.02, .96); }
+  55% { transform: skewX(-1.5deg) scale(1, 1.03); } 78% { transform: skewX(3.5deg) scale(.97, 1.07); }
+}
+
+/* Flames nobody sees stand still: an endless animation costs style work in every frame, visible or not. */
+.stage:not(.on) .w-tip svg, .hud:not(.on) .w-tip svg { animation-play-state: paused; }
+.cue .w-tip svg { animation: none; } /* 14 pixels high: nobody sees it flicker, and each moving flame is a fifth of the style work */
+
+/* ---- wordmark, 1em = cap height */
+.mark { position: relative; width: 2.96em; height: 1em; }
+.m-letters { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.m-i { position: absolute; font-size: .19em; left: 7.37em; bottom: 1.3em; }
+
+/* ---- the stage: one big thing over one row of choices, lower left */
+.stage { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); opacity: 0; visibility: hidden; transition: opacity .1s ease, visibility 0s .1s; } /* old words are gone before the new ones can be read, so the two never mix */
+.stage.on { opacity: 1; visibility: visible; transition: opacity .4s ease .08s; }
+.stage .mark { font-size: 6.4em; margin-bottom: .52em; }
+/* Between the letters and the choices, without moving either: the first picture (boot.html) shows the letters in the same place. */
+.goal { position: absolute; left: .1em; bottom: 3em; white-space: nowrap; transition: opacity .7s ease; }
+.boot-in .goal { opacity: 0; }
+.stage .row { transition: opacity .35s ease; }
+/* The first choice of the title: a word everybody knows, with the key that does it. The row keeps its height, the letters above stand where boot.html has put them. */
+.link.play { font-size: 1.7em; font-weight: 680; line-height: 1; padding: 0 !important; margin: -.35em 0; display: inline-flex; align-items: baseline; }
+.link.play .key { position: relative; top: -.12em; margin-right: .7em; font-size: .56em; box-shadow: 0 .14em 0 #a89d86; transition: opacity .2s ease; } .by-keys .link.play:not(:focus) .key { opacity: 0; } /* the key is printed there as long as it plays */
+.link.play small { position: absolute; left: 0; top: 2.75em; font-size: .56em; font-weight: 500; letter-spacing: .01em; color: color-mix(in srgb, var(--enamel) 82%, transparent); }
+.link.play::after { bottom: -.22em; height: .1em; }
+.stage.late .row { opacity: 0; }
+.big { font-size: 5em; line-height: 1; font-weight: 640; letter-spacing: -.012em; margin: 0 0 .5em -.03em; }
+.row { display: flex; align-items: baseline; gap: 2.1em; }
+.row .gap { flex: 1; }
+.link { position: relative; padding: .3em 0 !important; pointer-events: auto; white-space: nowrap; outline: none; }
+.link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: .15em; border-radius: .1em; background: var(--flame); transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.link:focus::after, .mouse .link:hover::after { transform: scaleX(1); } /* .mouse: it has really moved on this page (nav.ts) */
+.note { color: color-mix(in srgb, var(--enamel) 82%, transparent); }
+.warm { color: var(--flame); }
+
+.boot-in .row > *, .boot-in .aside { opacity: 0; }
+.row > *, .aside { transition: opacity .7s ease; }
+
+.row > .note:empty { display: none; }
+
+/* free roam, pause: the time trials */
+.races { display: flex; flex-direction: column; align-items: flex-start; margin: -.7em 0 1.35em; }
+.races[hidden] { display: none; }
+.race { display: grid; grid-template-columns: 1.5em 10.5em 6.6em 5em; align-items: baseline; text-align: left; padding: .28em 0 !important; font-variant-numeric: tabular-nums; }
+.race .wick { font-size: .38em; align-self: center; }
+.race::after { display: none; } .race span:nth-child(2) { position: relative; justify-self: start; }
+.race span:nth-child(2)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.18em; height: .13em; border-radius: .1em; background: var(--flame); transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s cubic-bezier(.2, .8, .2, 1); } .race:focus span:nth-child(2)::after, .mouse .race:hover span:nth-child(2)::after { transform: scaleX(1); }
+
+/* results */
+.aside { position: absolute; right: 0; bottom: .3em; text-align: right; }
+.wicks { display: flex; gap: 2.4em; margin-bottom: 1.9em; align-items: flex-end; }
+.wicks .one { display: flex; align-items: flex-end; gap: .65em; }
+.wicks .wick { font-size: .62em; }
+.wicks .one span { line-height: 1.25; }
+.wicks .one.off span { color: color-mix(in srgb, var(--enamel) 72%, transparent); }
+.medals { display: inline-flex; gap: .55em; align-items: flex-end; margin-left: .9em; vertical-align: -.05em; }
+.medals .wick { font-size: .34em; }
+.splits { border-spacing: 0; margin-left: auto; }
+.splits td { padding: .16em 0 .16em 1.6em; text-align: right; }
+.splits td:first-child { padding-left: 0; }
+.splits .sum td { padding-top: .75em; }
+
+/* ---- pages: settings, controls, credits */
+.page { position: absolute; left: var(--m); top: var(--m); bottom: var(--m); width: min(39em, 100vw - 2 * var(--m)); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .1s ease, visibility 0s .1s; }
+.page.on { opacity: 1; visibility: visible; transition: opacity .25s ease .08s; }
+.page .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.page .row { margin-top: 1.2em; }
+.page.wide { width: min(74em, 100vw - 2 * var(--m)); }
+.set { display: grid; grid-template-columns: 11.5em 1fr; align-items: center; min-height: 1.95em; pointer-events: auto; outline: none; position: relative; }
+.set::before { content: ''; position: absolute; left: -1.05em; top: 50%; width: .3em; height: 1.05em; margin-top: -.525em; border-radius: .1em; background: var(--flame); transform: scaleY(0); transition: transform .18s ease; }
+.set:focus::before, .set:focus-within::before { transform: scaleY(1); }
+.set + .set.first { margin-top: 1em; }
+.set > span:first-child { color: color-mix(in srgb, var(--enamel) 84%, transparent); }
+.set:focus > span:first-child, .set:focus-within > span:first-child { color: var(--enamel); }
+.words { display: flex; gap: 1.5em; }
+.words button { padding: .2em 0 !important; color: color-mix(in srgb, var(--enamel) 62%, transparent); outline: none; }
+.mouse .words button:hover { color: var(--enamel); }
+.words button[aria-checked=true] { color: var(--flame); }
+.dots { display: flex; gap: .95em; align-items: center; }
+.dots button { width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--c) !important; outline: 0 solid transparent; opacity: .95; }
+.dots button[aria-checked=true] { box-shadow: 0 0 0 .16em #0d151e, 0 0 0 .3em var(--enamel); }
+.dots .note { margin-left: .35em; white-space: nowrap; }
+.dots button:disabled { background: none !important; border: .14em solid color-mix(in srgb, var(--enamel) 42%, transparent); cursor: default; }
+.dots button.soon { background: conic-gradient(color-mix(in srgb, var(--c) 75%, transparent) var(--k), transparent 0) !important; }
+.slide { display: grid; grid-template-columns: 1fr 3.4em; align-items: center; gap: 1.2em; }
+.slide output { text-align: right; }
+.slide input { font: inherit; appearance: none; -webkit-appearance: none; width: 100%; height: 1.9em; margin: 0; background: none; cursor: pointer; outline: none; --p: 50%; }
+.slide input::-webkit-slider-runnable-track { height: .2em; border-radius: .1em; background: linear-gradient(to right, var(--flame) var(--p), color-mix(in srgb, var(--enamel) 34%, transparent) var(--p)); }
+.slide input::-webkit-slider-thumb { -webkit-appearance: none; width: .5em; height: 1.2em; margin-top: -.5em; border-radius: .13em; background: var(--enamel); }
+.slide input::-moz-range-track { height: .2em; border-radius: .1em; background: linear-gradient(to right, var(--flame) var(--p), rgba(245, 238, 223, .34) var(--p)); }
+.slide input::-moz-range-thumb { width: .5em; height: 1.2em; border: 0; border-radius: .13em; background: var(--enamel); }
+
+.moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5em 3.2em; align-content: start; }
+.move { outline: none; pointer-events: auto; position: relative; display: grid; grid-template-columns: 10em 1fr; gap: 0 1.2em; align-items: center; }
+.move canvas { width: 10em; height: 7.1em; }
+.move p { margin: 0 0 .5em; line-height: 1.25; }
+.move p b { display: block; font-weight: 700; } .move p .note { font-weight: 500; }
+.move .key { cursor: pointer; }
+button.key { pointer-events: auto; outline: none; }
+button.key:focus { box-shadow: 0 0 0 .14em #0b121a, 0 0 0 .32em var(--flame); }
+button.key.wait { background: var(--flame) !important; }
+.credits { max-width: 38em; font-weight: 500; line-height: 1.5; }
+.credits p { margin: 0 0 .95em; }
+.credits b { font-weight: 700; }
+
+/* ---- keys: small cream enamel plates */
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: 1.95em; height: 1.95em; padding: 0 .58em !important; border-radius: .34em; background: var(--enamel); color: #14202b; font-weight: 700; line-height: 1; white-space: nowrap; text-shadow: none; box-shadow: 0 .16em 0 #a89d86, 0 .2em .7em rgba(9, 15, 22, .45); }
+button.key { color: #14202b !important; background: var(--enamel) !important; }
+.key.round { border-radius: 50%; padding: 0 !important; width: 1.95em; }
+.key svg { width: 1.25em; height: 1.55em; display: block; }
+.key.bare { padding: 0 .4em !important; }
+.pad4 { display: inline-grid; grid-template-columns: repeat(3, auto); gap: .26em; }
+.pad4 .key:first-child { grid-column: 2; } .pad4 .key:nth-child(2) { grid-column: 1; }
+
+/* ---- in play */
+.hud { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
+.hud.on { opacity: 1; }
+.lamp { position: absolute; left: var(--m); bottom: var(--m); display: flex; align-items: flex-end; }
+.lamp::before { content: ''; position: absolute; left: calc(-1 * var(--m) - 28em); bottom: calc(-1 * var(--m)); width: 58em; height: 21em; background: radial-gradient(ellipse farthest-side at 50% 100%, rgba(9, 15, 22, .62), rgba(9, 15, 22, .4) 35%, rgba(9, 15, 22, .13) 68%, rgba(9, 15, 22, 0)); }
+.lamp .meter { font-size: .66em; position: relative; transform-origin: 50% 100%; }
+.lamp .meter::after { content: ''; position: absolute; left: -.62em; right: -.62em; bottom: -.62em; height: .3em; border-radius: .15em; background: var(--enamel); }
+.lamp .meter .w-glass { box-shadow: 0 0 0 .1em rgba(9, 15, 22, .3); }
+.lamp .meter.low { animation: low 1.1s ease-in-out infinite; }
+@keyframes low { 50% { transform: scale(1.1); opacity: .4; } }
+.time { position: relative; transform-origin: 0 100%; font-size: 1.75em; line-height: 1; margin: 0 0 -.32em .72em; display: flex; height: 1em; }
+.time b { font-weight: 640; }
+.dig { display: block; width: .62em; height: 1em; overflow: hidden; }
+.dig i { display: block; font-style: normal; height: 10em; will-change: transform; }
+.dig i span { display: block; height: 1em; text-align: center; }
+/* going back to a lamp costs a second */
+.time .cost { position: absolute; left: 100%; bottom: .06em; margin-left: .45em; font-size: .72em; line-height: 1; font-weight: 660; color: var(--flame); opacity: 0; white-space: nowrap; }
+.time .sep { width: .3em; text-align: center; }
+
+.offer { position: absolute; left: var(--m); bottom: var(--m); display: flex; align-items: center; gap: .8em; font-size: 1.22em; padding: .55em 1.1em .55em .7em; text-shadow: none; opacity: 0; transition: opacity .3s ease; }
+.offer .key { box-shadow: 0 .14em 0 #a89d86; }
+.offer.on { opacity: 1; }
+.offer .note:empty { display: none; }
+
+/* Beside the clock, once: what the flame is for. */
+.tell { position: absolute; left: calc(var(--m) + 10.4em); bottom: calc(var(--m) - .62em); opacity: 0; transition: opacity .35s ease; }
+.tell.on { opacity: 1; } .tell.high { left: var(--m); bottom: calc(var(--m) + 4.6em); } /* free roam: above the offer of a trial */
+.tell > div { white-space: nowrap; font-size: 1.22em; line-height: 1; padding: .72em 1em .62em; }
+
+/* The beacon plate: an old Brooklyn street sign with its hump (sign.ts draws it). */
+.sign { position: absolute; left: 50%; top: 7.5vh; width: 0; height: 0; opacity: 0; transform-origin: 0 0; }
+.sign .art { position: absolute; left: 0; top: 0; filter: drop-shadow(0 .22em .5em rgba(9, 15, 22, .38)); }
+.sign .art svg { display: block; }
+.found { position: absolute; left: 50%; top: 14vh; width: 0; opacity: 0; }
+.found > div { position: absolute; transform: translateX(-50%); display: flex; align-items: center; gap: .75em; white-space: nowrap; font-size: 1.35em; padding: .42em 1.05em .36em; }
+.fly { width: .5em; height: .5em; border-radius: 50%; background: #fff3dc; box-shadow: 0 0 .5em .22em var(--flame), 0 0 2em .8em rgba(255, 180, 84, .5); }
+
+.cue { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.cue .wick { position: absolute; font-size: .62em; left: -.5em; top: -.3em; }
+.cue .wick .w-glass { box-shadow: 0 0 0 .22em rgba(9, 15, 22, .55); }
+.cue .arrow { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cue .arrow svg { position: absolute; width: 1.05em; height: 1.05em; left: -.52em; top: -.52em; overflow: visible; }
+.cue.then .arrow svg { width: 1.6em; height: 1.6em; left: -.8em; top: -.8em; } /* here the direction is the message */
+.cue .arrow svg + svg { opacity: 0; } .cue.back .arrow svg { width: 1.6em; height: 1.6em; top: -.8em; left: -.7em; } .cue.back .arrow svg + svg { opacity: 1; left: .3em; } /* behind him: big and double */
+.cue .far { position: absolute; top: 1.15em; left: -3em; width: 6em; text-align: center; line-height: 1; text-shadow: 0 0 .12em #0d151e, 0 0 .12em #0d151e, 0 0 .2em #0d151e, 0 0 .2em rgba(13, 21, 30, .8), 0 0 .6em rgba(13, 21, 30, .6); }
+
+/* Half ring that fills by turning: nothing but transforms. */
+.arc { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.half { position: absolute; left: 0; top: -1em; width: 1em; height: 2em; overflow: hidden; }
+.half i, .half::before { content: ''; position: absolute; left: -1em; top: 0; width: 2em; height: 2em; border-radius: 50%; border: var(--w, .042em) solid var(--flame); clip-path: inset(0 0 0 50%); transform-origin: 50% 50%; }
+.half::before { border-color: rgba(9, 15, 22, .42); box-shadow: none; clip-path: none; }
+.arc .half { clip-path: polygon(0 50%, 84% 0, 100% 0, 100% 100%, 84% 100%); }
+.half.l { left: -1em; } .half.l i, .half.l::before { left: 0; } .half.l i { clip-path: inset(0 50% 0 0); }
+.arc.full .half i { border-color: #fff6e2; }
+/* As much as the air gives: the ring reaches the little mark and glows, ready to go. The ground or a timed roll fills the rest. */
+.arc.held .half i { border-color: color-mix(in srgb, #fff6e2 45%, var(--flame)); }
+.arc .mark6 { position: absolute; left: .955em; top: -.187em; width: .115em; height: .026em; border-radius: .013em; background: var(--enamel); box-shadow: 0 0 .03em rgba(9, 15, 22, .7); transform: rotate(-10deg); }
+.ring { position: absolute; left: calc(50% + 9em); top: 66%; opacity: 0; }
+.ring .spin { font-size: 2em; --w: .13em; position: absolute; }
+.ring .key { position: absolute; transform: translate(-50%, -50%); }
+.ring .what { position: absolute; left: 2.9em; top: -1.05em; padding: .6em .9em .5em; text-shadow: none; line-height: 1; white-space: nowrap; }
+
+/* The browser wants a click before the mouse can turn the view. */
+.grab { position: absolute; left: 50%; bottom: 13vh; width: 0; opacity: 0; transition: opacity .3s ease; }
+.grab.on { opacity: 1; }
+.grab > div { position: absolute; bottom: 0; right: 7.2em; display: flex; align-items: center; gap: .8em; white-space: nowrap; font-size: 1.22em; padding: .55em 1.1em .55em .7em; }
+.grab .key { box-shadow: 0 .14em 0 #a89d86; }
+
+/* ---- hints: small, in the lower right corner. The way ahead of Glim and the place where he lands stay free. */
+.hint { position: absolute; right: calc(var(--m) + 1em); bottom: var(--m); opacity: 0; transition: opacity .3s ease; }
+.hint.on { opacity: 1; }
+.hint > div { display: flex; flex-direction: column; align-items: center; gap: .45em; white-space: nowrap; padding: .6em .85em .85em; text-shadow: none; }
+/* Small enamel plates: whatever has to be read over a pale roof as well as in a dark alley. */
+.hint > div, .ring .what, .offer, .found > div, .grab > div, .tell > div { border-radius: .3em; background: var(--plate); box-shadow: inset 0 0 0 .13em var(--plate), inset 0 0 0 .2em var(--enamel), 0 .2em .8em rgba(9, 15, 22, .35); }
+/* Two ways to the same move: this button or that key. */
+.two { display: inline-flex; gap: .4em; }
+.hint .key { box-shadow: 0 .14em 0 #a89d86; }
+.hint canvas { width: 8.2em; height: 5.8em; }
+.hint.wide canvas { width: 10.6em; height: 6.8em; } /* the leap: the one move nobody guesses, and a long way to draw */
+.hint .keys { display: flex; align-items: center; gap: .6em; font-size: 1.05em; }
+.hint .keys.two-lines { flex-direction: column; align-items: flex-start; gap: .5em; } .hint .two-lines > div { display: flex; align-items: center; gap: .55em; } /* in the order of doing */
+.hint .press { transition: transform .09s ease, box-shadow .09s ease, background .09s ease; }
+.hint .press.down { transform: translateY(.13em); box-shadow: 0 .03em 0 #a8762f, 0 .1em .4em rgba(9, 15, 22, .4); background: var(--flame) !important; }
+.hint.done .press { background: var(--flame) !important; }
+
+/* A clean display for films: the flame, the clock, the charge ring and the landing ring stay. */
+.clean :is(.sign, .found, .hint, .tell, .offer, .cue) { display: none; }
+
+.hud.out .time, .hud.out .cue, .hud.out .arc { opacity: 0 !important; }
+.failed { position: absolute; left: calc(var(--m) + 2.4em); bottom: calc(var(--m) - .5em); opacity: 0; transition: opacity .3s ease; }
+.failed.on { opacity: 1; }
+/* Not the end: the way on is the big line, what happened is the small one. */
+.failed .what { font-size: 1.35em; margin-bottom: .55em; }
+.failed .row { gap: .55em; align-items: center; font-size: 2.3em; font-weight: 640; line-height: 1; } .failed .key { font-size: .62em; }
+.big small { font-size: .3em; letter-spacing: .01em; margin-left: 1.2em; font-weight: 600; }
+/* results: the medal as a word beside the time, and the next thing to do right above "Again" */
+.big small { display: inline-block; line-height: 1.2; } .big small b { display: block; font-size: 1.75em; line-height: 1.05; font-weight: 680; } .big small b:empty { display: none; }
+.next { margin: -.9em 0 1.15em; opacity: 0; transform: translateY(.4em); transition: opacity .5s ease, transform .5s ease; } .next.on { opacity: 1; transform: none; }
+.next b { display: block; font-size: 1.45em; line-height: 1.2; font-weight: 660; color: var(--flame); }
+.next .note { display: block; min-height: 1.3em; }
+/* a won candle is made of its metal; the flame on it stays the player's own */
+.m-bronze { --wax: #c9804e; } .m-silver { --wax: #cfd9e1; } .m-gold { --wax: #ffc93c; } .m-glim { --wax: #fff6e2; }
+.m-bronze .w-col, .m-silver .w-col, .m-gold .w-col, .m-glim .w-col, .wick[class*=m-] .w-col { background: var(--wax); } b[class^=m-] { color: var(--wax); }
+.mark.lit .w-halo, .wicks .lit .w-halo { opacity: 1; }
+.more { display: flex; flex-wrap: wrap; gap: .8em 2.4em; margin-top: 2em; }
+.more > div { display: flex; align-items: center; gap: .8em; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .w-tip svg, .lamp .meter.low { animation: none; }
+  #ui *, #ui *::before, #ui *::after { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+
+/* ---- phones and tablets */
+.phone { position: absolute; inset: 0; background: #0b121a; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 2.4rem; font-size: max(1.1rem, 1em); line-height: 1.45; pointer-events: auto; }
+.phone .mark { font-size: min(5.2rem, 20vw); margin-bottom: .55em; }
+.phone p { margin: 0 0 .8em; max-width: 25em; }
+.phone .link { margin-top: 1em; min-height: 2.75rem; }
+.phone .link::after { transform: scaleX(1); }
